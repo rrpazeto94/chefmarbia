@@ -1,0 +1,9 @@
+CHEF MARBIA — MENU ESPECIAL DE NATAL (VERSÃO REVISADA)
+
+1. Faça backup do index.html atual.
+2. Extraia este ZIP na raiz do site, mantendo a estrutura da pasta images.
+3. Mescle as imagens sem apagar as imagens já existentes.
+4. Mantenha os diretórios assets originais do site.
+5. Teste com Live Server em desktop e celular.
+
+Preços e pesos foram conferidos visualmente nas cinco páginas do PDF original. Onde não há peso/rendimento no documento, o site informa que não foi especificado. A Torta Sablée tem uma associação de preço/descrição ambígua no PDF; as duas indicações estão mantidas literalmente e a confirmação é solicitada à Marbia.

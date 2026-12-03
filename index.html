@@ -178,6 +178,942 @@
                 .steps { grid-template-columns: 1fr; gap: 28px; }
                 .steps-cta { margin-top: 32px; }
             }
+
+
+            /* ===== MENU DE NATAL + SELEÇÃO DE ENCOMENDA ===== */
+            :root {
+                --natal-ink: #4b261d;
+                --natal-gold: #b58a55;
+                --natal-paper: #f5f1eb;
+                --natal-stage: #e7e1d9;
+                --natal-line: rgba(75, 38, 29, .15);
+            }
+            .natal-menu-dialog {
+                width: min(850px, calc(100vw - 28px));
+                max-width: none;
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px);
+                margin: auto;
+                padding: 0;
+                overflow: hidden;
+                border: 1px solid rgba(181, 138, 85, .72);
+                border-radius: 7px;
+                color: var(--natal-ink);
+                background: var(--natal-paper);
+                box-shadow: 0 24px 80px rgba(20, 14, 11, .38);
+            }
+            .natal-menu-dialog[open] { display: block; }
+            .natal-menu-dialog::backdrop {
+                background: rgba(24, 18, 15, .78);
+                backdrop-filter: blur(3px);
+            }
+            .natal-dialog-layout {
+                display: grid;
+                grid-template-rows: auto auto minmax(0, 1fr);
+                height: min(88vh, 850px);
+                height: min(88dvh, 850px);
+                max-height: calc(100vh - 26px);
+                max-height: calc(100dvh - 26px);
+                min-height: 0;
+            }
+            .natal-dialog-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: .72rem 1.05rem;
+                border-bottom: 1px solid rgba(181, 138, 85, .28);
+                background: var(--natal-paper);
+            }
+            .natal-dialog-brand {
+                margin: 0 !important;
+                color: var(--natal-ink);
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: 1.08rem !important;
+                font-weight: 400;
+                letter-spacing: .015em;
+                line-height: 1.2;
+            }
+            .natal-dialog-byline {
+                display: block;
+                margin-top: .18rem;
+                color: #9a784d;
+                font-size: .62rem;
+                letter-spacing: .2em;
+                text-transform: uppercase;
+            }
+            .natal-dialog-close {
+                display: inline-flex;
+                width: 35px;
+                height: 35px;
+                flex: 0 0 35px;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(75, 38, 29, .28);
+                border-radius: 50%;
+                color: var(--natal-ink) !important;
+                background: transparent;
+                font-family: Arial, sans-serif;
+                font-size: 1.35rem;
+                font-weight: 300;
+                line-height: 1;
+                cursor: pointer;
+                transition: background .2s ease, border-color .2s ease;
+            }
+            .natal-dialog-close:hover {
+                border-color: var(--natal-gold);
+                background: rgba(181, 138, 85, .12);
+            }
+            /* Navegação do modal: dois controles compactos, suaves e discretos */
+            .natal-dialog-tabs {
+                display: grid;
+                grid-template-columns: 1fr 1.16fr;
+                align-items: center;
+                gap: .38rem;
+                padding: .48rem .82rem;
+                border-bottom: 1px solid rgba(181, 138, 85, .22);
+                background: #f0ebe4;
+            }
+            .natal-dialog-tab {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: .48rem;
+                min-width: 0;
+                min-height: 36px;
+                padding: .42rem .62rem;
+                border: 1px solid transparent;
+                border-radius: 8px;
+                color: #88796e;
+                background: transparent;
+                font-family: Arial, sans-serif;
+                font-size: .64rem;
+                font-weight: 600;
+                letter-spacing: .095em;
+                line-height: 1.2;
+                text-transform: uppercase;
+                white-space: nowrap;
+                cursor: pointer;
+                transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+            }
+            .natal-dialog-tab:hover {
+                color: var(--natal-ink);
+                background: rgba(255, 253, 250, .58);
+            }
+            .natal-dialog-tab[aria-selected="true"] {
+                border-color: rgba(181, 138, 85, .32);
+                color: var(--natal-ink);
+                background: #fffdfa;
+                box-shadow: 0 1px 4px rgba(75, 38, 29, .055);
+            }
+            .natal-tab-count {
+                display: inline-flex;
+                min-width: 18px;
+                height: 18px;
+                align-items: center;
+                justify-content: center;
+                padding: 0 4px;
+                border: 1px solid rgba(181, 138, 85, .26);
+                border-radius: 50%;
+                color: #725333;
+                background: #f0e3d0;
+                font: 600 .61rem Arial, sans-serif;
+                letter-spacing: 0;
+            }
+            .natal-dialog-tab[aria-selected="true"] .natal-tab-count {
+                border-color: rgba(181, 138, 85, .35);
+                color: #fff;
+                background: #9a764b;
+            }
+            .natal-view-panel {
+                display: none;
+                min-height: 0;
+                overflow: hidden;
+            }
+            .natal-view-panel.is-active { display: flex; flex-direction: column; }
+            .natal-menu-stage {
+                display: flex;
+                flex: 1 1 auto;
+                min-height: 0;
+                align-items: center;
+                justify-content: center;
+                padding: .55rem 1rem;
+                overflow: auto;
+                background: var(--natal-stage);
+            }
+            .natal-menu-page {
+                display: block;
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+                background: #eee9e2;
+                box-shadow: 0 5px 22px rgba(56, 39, 28, .17);
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+            .natal-menu-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .7rem;
+                padding: .6rem .85rem .2rem;
+                border-top: 1px solid rgba(181, 138, 85, .28);
+                background: var(--natal-paper);
+            }
+            .natal-page-controls {
+                display: flex;
+                align-items: center;
+                gap: .5rem;
+                min-width: 0;
+            }
+            .natal-page-arrow {
+                display: inline-flex;
+                width: 31px;
+                height: 31px;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(75, 38, 29, .32);
+                border-radius: 50%;
+                color: var(--natal-ink) !important;
+                background: transparent;
+                font-family: Georgia, serif;
+                font-size: 1.2rem;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .natal-page-arrow:hover:not(:disabled) {
+                border-color: var(--natal-gold);
+                background: rgba(181, 138, 85, .12);
+            }
+            .natal-page-arrow:disabled { opacity: .28; cursor: default; }
+            .natal-page-status {
+                min-width: 66px;
+                color: #78675e;
+                font-size: .7rem;
+                letter-spacing: .06em;
+                text-align: center;
+                white-space: nowrap;
+            }
+            .natal-page-dots { display: flex; align-items: center; gap: 5px; margin-left: .1rem; }
+            .natal-page-dot {
+                width: 6px;
+                height: 6px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: rgba(75, 38, 29, .24);
+                cursor: pointer;
+            }
+            .natal-page-dot[aria-current="true"] { background: var(--natal-gold); transform: scale(1.25); }
+            .natal-order-link.button {
+                height: auto;
+                min-height: 2.55rem;
+                margin: 0;
+                padding: 0 .85rem;
+                font-size: .65rem;
+                letter-spacing: .1em;
+                white-space: nowrap;
+            }
+            .natal-dialog-links {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: .8rem;
+                margin: .25rem 1rem .55rem;
+                font-size: .66rem;
+            }
+            .natal-dialog-links a { color: #80694f; text-decoration: underline; text-underline-offset: 3px; }
+
+            /* Área para escolher produtos e quantidades */
+            .natal-order-scroll {
+                flex: 1 1 auto;
+                min-height: 0;
+                padding: .8rem 1rem .85rem;
+                overflow: auto;
+                overscroll-behavior: contain;
+            }
+            .natal-order-intro { margin-bottom: .7rem; }
+            .natal-order-kicker {
+                display: block;
+                margin-bottom: .18rem;
+                color: #a17d50;
+                font-size: .58rem;
+                font-weight: 600;
+                letter-spacing: .18em;
+                text-transform: uppercase;
+            }
+            .natal-order-heading {
+                margin: 0 0 .18rem !important;
+                color: var(--natal-ink);
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: 1.12rem !important;
+                font-weight: 400;
+            }
+            .natal-order-help { margin: 0 !important; color: #82746a; font-size: .72rem; line-height: 1.45; }
+            .natal-category-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .38rem;
+                margin: .7rem 0 .8rem;
+            }
+            .natal-category-button {
+                min-height: 29px;
+                padding: .25rem .62rem;
+                border: 1px solid rgba(75, 38, 29, .2);
+                border-radius: 30px;
+                color: #705b50;
+                background: transparent;
+                font-size: .64rem;
+                cursor: pointer;
+            }
+            .natal-category-button[aria-pressed="true"] {
+                border-color: var(--natal-ink);
+                color: #fff;
+                background: var(--natal-ink);
+            }
+            .natal-product-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: .58rem;
+            }
+            .natal-product-card {
+                min-width: 0;
+                padding: .72rem .75rem .68rem;
+                border: 1px solid rgba(181, 138, 85, .28);
+                border-radius: 5px;
+                background: rgba(255, 255, 255, .44);
+            }
+            .natal-product-title {
+                margin: 0 0 .2rem !important;
+                color: var(--natal-ink);
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: .91rem !important;
+                font-weight: 600;
+                line-height: 1.25;
+            }
+            .natal-product-description {
+                min-height: 2.2em;
+                margin: 0 0 .38rem !important;
+                color: #7e7066;
+                font-size: .65rem;
+                line-height: 1.38;
+            }
+            .natal-product-price {
+                display: block;
+                margin-bottom: .22rem;
+                color: #8b653d;
+                font-size: .73rem;
+                font-weight: 600;
+                line-height: 1.4;
+            }
+            .natal-product-meta {
+                margin: 0 0 .42rem !important;
+                color: #8a7b70;
+                font-size: .59rem;
+                line-height: 1.38;
+            }
+            .natal-product-meta.is-note {
+                padding: .34rem .42rem;
+                border-left: 2px solid rgba(181, 138, 85, .62);
+                background: rgba(181, 138, 85, .075);
+            }
+            .natal-product-option-label {
+                display: block;
+                margin: .2rem 0 .18rem;
+                color: #7b6b60;
+                font-size: .59rem;
+                letter-spacing: .04em;
+            }
+            .natal-product-select {
+                width: 100%;
+                height: 2.15rem;
+                margin: 0 0 .42rem;
+                padding: 0 .5rem;
+                border: 1px solid rgba(75, 38, 29, .22);
+                border-radius: 3px;
+                color: #4b261d;
+                background: #fffdfa;
+                font: .65rem Arial, sans-serif;
+            }
+            .natal-add-button {
+                display: inline-flex;
+                min-height: 30px;
+                align-items: center;
+                justify-content: center;
+                gap: .35rem;
+                padding: .35rem .68rem;
+                border: 1px solid #805b3d;
+                border-radius: 2px;
+                color: #fff;
+                background: #805b3d;
+                font-size: .61rem;
+                letter-spacing: .04em;
+                cursor: pointer;
+                transition: background .15s ease, border-color .15s ease;
+            }
+            .natal-add-button:hover { border-color: #4b261d; background: #4b261d; }
+            .natal-selected-lines {
+                display: grid;
+                gap: .35rem;
+                margin-top: .55rem;
+                padding-top: .48rem;
+                border-top: 1px solid rgba(181, 138, 85, .25);
+            }
+            .natal-selected-line {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: center;
+                gap: .4rem;
+            }
+            .natal-selected-label { color: #6f5544; font-size: .61rem; line-height: 1.3; }
+            .natal-quantity-control { display: inline-flex; align-items: center; gap: .28rem; }
+            .natal-quantity-button {
+                display: inline-flex;
+                width: 23px;
+                height: 23px;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(75, 38, 29, .27);
+                border-radius: 50%;
+                color: var(--natal-ink);
+                background: transparent;
+                font-size: .85rem;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .natal-quantity-value { min-width: 14px; color: var(--natal-ink); font-size: .68rem; font-weight: 600; text-align: center; }
+            .natal-order-notes { margin-top: .8rem; }
+            .natal-order-notes label { display: block; margin-bottom: .25rem; color: #6f5544; font-size: .66rem; font-weight: 600; }
+            .natal-order-notes textarea {
+                width: 100%;
+                min-height: 55px;
+                margin: 0;
+                padding: .5rem .6rem;
+                border: 1px solid rgba(75, 38, 29, .2);
+                border-radius: 3px;
+                color: var(--natal-ink);
+                background: #fffdfa;
+                font: .68rem Arial, sans-serif;
+                resize: vertical;
+            }
+            .natal-order-notes textarea:focus, .natal-product-select:focus { outline: 2px solid rgba(181, 138, 85, .5); outline-offset: 1px; }
+            .natal-order-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .7rem;
+                padding: .6rem .85rem;
+                border-top: 1px solid rgba(181, 138, 85, .3);
+                background: var(--natal-paper);
+            }
+            .natal-order-total { min-width: 0; color: #7b6b60; font-size: .64rem; line-height: 1.4; }
+            .natal-order-total strong { display: block; color: var(--natal-ink); font-family: Georgia, 'Times New Roman', serif; font-size: .98rem; font-weight: 400; }
+            .natal-send-order.button {
+                display: inline-flex;
+                height: auto;
+                min-height: 2.55rem;
+                align-items: center;
+                justify-content: center;
+                margin: 0;
+                padding: 0 .85rem;
+                font-size: .63rem;
+                letter-spacing: .07em;
+                white-space: nowrap;
+            }
+            .natal-send-order[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+            .natal-order-disclaimer { margin: .35rem 0 0 !important; color: #93857a; font-size: .57rem; line-height: 1.35; }
+            .natal-menu-dialog a:focus-visible,
+            .natal-menu-dialog button:focus-visible {
+                outline: 2px solid var(--natal-gold);
+                outline-offset: 3px;
+            }
+            @media screen and (max-width: 736px) {
+                .natal-menu-dialog {
+                    width: calc(100vw - 12px);
+                    max-height: calc(100vh - 12px);
+                    max-height: calc(100dvh - 12px);
+                    border-radius: 5px;
+                }
+                .natal-dialog-layout {
+                    height: 91vh;
+                    height: 91dvh;
+                    max-height: calc(100vh - 14px);
+                    max-height: calc(100dvh - 14px);
+                }
+                .natal-dialog-head { padding: .55rem .7rem; }
+                .natal-dialog-brand { font-size: .98rem !important; }
+                .natal-dialog-close { width: 31px; height: 31px; flex-basis: 31px; }
+                .natal-dialog-tabs { gap: .3rem; padding: .42rem .55rem; }
+                .natal-dialog-tab { min-height: 37px; padding: .4rem .34rem; font-size: .59rem; letter-spacing: .075em; }
+                .natal-menu-stage { padding: .3rem; }
+                .natal-menu-footer { gap: .3rem; padding: .48rem .5rem .15rem; }
+                .natal-page-controls { gap: .22rem; }
+                .natal-page-arrow { width: 28px; height: 28px; flex-basis: 28px; }
+                .natal-page-status { min-width: 53px; font-size: .63rem; }
+                .natal-page-dots { gap: 4px; }
+                .natal-order-link.button { min-height: 2.35rem; padding: 0 .5rem; font-size: .54rem; letter-spacing: .05em; }
+                .natal-dialog-links { margin: .18rem .4rem .4rem; font-size: .61rem; }
+                .natal-order-scroll { padding: .65rem .65rem .75rem; }
+                .natal-order-intro { margin-bottom: .55rem; }
+                .natal-order-heading { font-size: 1.02rem !important; }
+                .natal-product-grid { grid-template-columns: 1fr; gap: .42rem; }
+                .natal-product-card { padding: .62rem .65rem; }
+                .natal-product-description { min-height: 0; }
+                .natal-order-footer { gap: .4rem; padding: .5rem .55rem; }
+                .natal-send-order.button { min-height: 2.35rem; padding: 0 .55rem; font-size: .54rem; }
+                .natal-order-total { font-size: .58rem; }
+                .natal-order-total strong { font-size: .88rem; }
+            }
+            @media screen and (max-width: 380px) {
+                .natal-page-dots { display: none; }
+                .natal-order-link.button { font-size: .5rem; padding: 0 .4rem; }
+                .natal-dialog-tab { font-size: .55rem; letter-spacing: .055em; }
+                .natal-tab-count { min-width: 17px; height: 17px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .natal-dialog-close, .natal-add-button { transition: none; }
+            }
+
+
+
+            /* ===== REFINO DE LEITURA DO CARDÁPIO E SELEÇÃO DE ENCOMENDAS ===== */
+            .natal-menu-dialog {
+                width: min(930px, calc(100vw - 24px));
+                border-radius: 10px;
+            }
+            .natal-dialog-layout {
+                height: min(93dvh, 900px);
+                max-height: calc(100dvh - 18px);
+            }
+            .natal-menu-stage {
+                position: relative;
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                padding: .8rem 1rem 1rem;
+                overflow: auto;
+                overscroll-behavior: contain;
+                background: #e9e3db;
+            }
+            .natal-menu-page {
+                display: block;
+                flex: 0 0 auto;
+                width: auto !important;
+                height: auto !important;
+                max-width: min(100%, 520px) !important;
+                max-height: min(76dvh, 690px) !important;
+                margin: 0 auto;
+                object-fit: contain;
+                box-shadow: 0 8px 28px rgba(56, 39, 28, .19);
+                cursor: zoom-in;
+                transition: max-width .2s ease, box-shadow .2s ease;
+            }
+            .natal-menu-page.is-zoomed {
+                width: 100% !important;
+                max-width: min(100%, 650px) !important;
+                max-height: none !important;
+                cursor: zoom-out;
+                box-shadow: 0 9px 32px rgba(56, 39, 28, .22);
+            }
+            .natal-zoom-toggle {
+                position: absolute;
+                z-index: 2;
+                top: .85rem;
+                right: 1rem;
+                display: inline-flex;
+                align-items: center;
+                gap: .3rem;
+                min-height: 30px;
+                margin: 0;
+                padding: .28rem .62rem;
+                border: 1px solid rgba(75, 38, 29, .18);
+                border-radius: 999px;
+                color: #6e5140;
+                background: rgba(250, 247, 242, .94);
+                box-shadow: 0 2px 8px rgba(56, 39, 28, .08);
+                font: 600 .62rem Arial, sans-serif;
+                letter-spacing: .04em;
+                cursor: pointer;
+            }
+            .natal-zoom-icon { font-size: .9rem; line-height: 1; }
+
+            /* Seleção: cartões mais leves, informação hierarquizada e steppers no lugar de botões grandes */
+            .natal-order-scroll {
+                padding: .9rem 1rem 1.1rem;
+                background: #f8f5f0;
+            }
+            .natal-order-intro {
+                margin: 0 0 .75rem;
+                padding: .05rem .05rem .1rem;
+            }
+            .natal-order-kicker {
+                margin-bottom: .15rem;
+                font-size: .62rem;
+                letter-spacing: .16em;
+            }
+            .natal-order-heading {
+                margin-bottom: .18rem !important;
+                font-size: 1.28rem !important;
+                line-height: 1.2;
+            }
+            .natal-order-help {
+                max-width: 650px;
+                font-size: .76rem;
+                line-height: 1.48;
+            }
+            .natal-category-tabs {
+                position: sticky;
+                top: -.9rem;
+                z-index: 5;
+                display: flex;
+                flex-wrap: nowrap;
+                gap: .42rem;
+                margin: 0 -.15rem .85rem;
+                padding: .55rem .15rem .65rem;
+                overflow-x: auto;
+                background: linear-gradient(#f8f5f0 82%, rgba(248,245,240,0));
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .natal-category-tabs::-webkit-scrollbar { display: none; }
+            .natal-category-button {
+                flex: 0 0 auto;
+                min-height: 33px;
+                padding: .38rem .82rem;
+                border: 1px solid rgba(126, 100, 75, .22);
+                border-radius: 999px;
+                color: #735d4e;
+                background: rgba(255, 253, 249, .85);
+                font: 600 .68rem Arial, sans-serif;
+                letter-spacing: .015em;
+                transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+            }
+            .natal-category-button:hover {
+                border-color: rgba(181, 138, 85, .55);
+                background: #fffdfa;
+            }
+            .natal-category-button[aria-pressed="true"] {
+                border-color: #c5a77e;
+                color: #65442f;
+                background: #eee3d3;
+                box-shadow: inset 0 0 0 1px rgba(181, 138, 85, .08);
+            }
+            .natal-product-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: stretch;
+                gap: .72rem;
+            }
+            .natal-product-card {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                padding: .88rem .92rem .82rem;
+                border: 1px solid #e8ded1;
+                border-radius: 11px;
+                background: #fffdfa;
+                box-shadow: 0 2px 8px rgba(67, 45, 31, .035);
+                transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+            }
+            .natal-product-card.is-selected {
+                border-color: rgba(181, 138, 85, .72);
+                background: #fffdf9;
+                box-shadow: 0 3px 13px rgba(121, 86, 49, .09);
+            }
+            .natal-product-title {
+                margin: 0 0 .27rem !important;
+                color: #4b2a20;
+                font-family: Georgia, 'Times New Roman', serif;
+                font-size: 1.02rem !important;
+                font-weight: 600;
+                line-height: 1.28;
+            }
+            .natal-product-description {
+                min-height: 0;
+                margin: 0 0 .55rem !important;
+                color: #80746a;
+                font-size: .75rem;
+                line-height: 1.48;
+            }
+            .natal-product-price-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: .4rem;
+                margin: .05rem 0 .42rem;
+            }
+            .natal-product-price {
+                display: inline-flex;
+                align-items: center;
+                margin: 0;
+                padding: .25rem .55rem;
+                border: 1px solid rgba(181, 138, 85, .20);
+                border-radius: 999px;
+                color: #805c37;
+                background: #f5eee4;
+                font-size: .78rem;
+                font-weight: 700;
+                line-height: 1.25;
+            }
+            .natal-product-unit {
+                color: #97897d;
+                font-size: .66rem;
+                line-height: 1.35;
+            }
+            .natal-product-meta {
+                margin: 0 0 .55rem !important;
+                color: #8a7d72;
+                font-size: .67rem;
+                line-height: 1.45;
+            }
+            .natal-product-meta.is-note {
+                padding: .48rem .58rem;
+                border: 1px solid rgba(181, 138, 85, .20);
+                border-left: 3px solid #c19a68;
+                border-radius: 0 7px 7px 0;
+                color: #765f4c;
+                background: #f8f2e9;
+            }
+            .natal-product-option-wrap {
+                margin: .25rem 0 .65rem;
+            }
+            .natal-product-option-label {
+                display: block;
+                margin: 0 0 .28rem;
+                color: #837366;
+                font-size: .65rem;
+                font-weight: 600;
+                letter-spacing: .02em;
+            }
+            .natal-product-select {
+                width: 100%;
+                height: 2.55rem;
+                margin: 0;
+                padding: 0 .72rem;
+                border: 1px solid #e3d8ca;
+                border-radius: 7px;
+                color: #543a2b;
+                background: #fbf8f3;
+                font: .72rem Arial, sans-serif;
+                cursor: pointer;
+            }
+            .natal-product-select:focus {
+                border-color: #b58a55;
+                outline: 2px solid rgba(181, 138, 85, .17);
+                outline-offset: 1px;
+            }
+            .natal-card-quantity-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .7rem;
+                margin-top: auto;
+                padding-top: .68rem;
+                border-top: 1px solid #eee7de;
+            }
+            .natal-card-quantity-copy {
+                display: flex;
+                min-width: 0;
+                flex-direction: column;
+                gap: .12rem;
+            }
+            .natal-card-quantity-copy strong {
+                color: #6b5545;
+                font-size: .7rem;
+                font-weight: 600;
+            }
+            .natal-card-quantity-copy span {
+                color: #a09589;
+                font-size: .61rem;
+                line-height: 1.3;
+            }
+            .natal-card-stepper {
+                display: inline-flex;
+                flex: 0 0 auto;
+                align-items: center;
+                gap: .56rem;
+                padding: .23rem .32rem;
+                border: 1px solid #e4d9cb;
+                border-radius: 999px;
+                background: #fbf8f3;
+            }
+            .natal-stepper-button {
+                display: inline-flex;
+                width: 29px;
+                height: 29px;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(126, 100, 75, .24);
+                border-radius: 50%;
+                color: #674a36;
+                background: #fffdfa;
+                font: 400 1.1rem Arial, sans-serif;
+                line-height: 1;
+                cursor: pointer;
+                transition: border-color .15s ease, background .15s ease, color .15s ease;
+            }
+            .natal-stepper-button:hover:not(:disabled) {
+                border-color: #b58a55;
+                color: #4b261d;
+                background: #f3e8d9;
+            }
+            .natal-stepper-button:disabled { opacity: .35; cursor: default; }
+            .natal-stepper-value {
+                min-width: 2.35rem;
+                color: #4b261d;
+                font: 600 .82rem Arial, sans-serif;
+                text-align: center;
+                white-space: nowrap;
+            }
+            .natal-selected-lines {
+                display: grid;
+                gap: .38rem;
+                margin-top: .62rem;
+                padding-top: .55rem;
+                border-top: 1px dashed #e4d8c8;
+            }
+            .natal-selected-heading {
+                color: #9a7854;
+                font-size: .59rem;
+                font-weight: 700;
+                letter-spacing: .09em;
+                text-transform: uppercase;
+            }
+            .natal-selected-line {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: center;
+                gap: .4rem;
+                padding: .1rem 0;
+            }
+            .natal-selected-label { color: #77685d; font-size: .65rem; line-height: 1.35; }
+            .natal-quantity-control { display: inline-flex; align-items: center; gap: .28rem; }
+            .natal-quantity-button {
+                display: inline-flex;
+                width: 24px;
+                height: 24px;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(126, 100, 75, .24);
+                border-radius: 50%;
+                color: #674a36;
+                background: #fffdfa;
+                font: 400 .9rem Arial, sans-serif;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .natal-quantity-button:hover { border-color: #b58a55; background: #f3e8d9; }
+            .natal-quantity-value { min-width: 2.2rem; color: #4b261d; font-size: .66rem; font-weight: 600; text-align: center; }
+            .natal-order-notes {
+                margin-top: 1rem;
+                padding: .85rem;
+                border: 1px solid #e8ded1;
+                border-radius: 10px;
+                background: #fffdfa;
+            }
+            .natal-order-notes label {
+                display: block;
+                margin-bottom: .35rem;
+                color: #6f5544;
+                font-size: .7rem;
+                font-weight: 600;
+            }
+            .natal-order-notes textarea {
+                min-height: 68px;
+                padding: .65rem .72rem;
+                border: 1px solid #e3d8ca;
+                border-radius: 7px;
+                background: #fbf8f3;
+                font: .73rem Arial, sans-serif;
+            }
+            .natal-order-disclaimer {
+                margin: .5rem 0 0 !important;
+                color: #978a7e;
+                font-size: .62rem;
+                line-height: 1.45;
+            }
+            .natal-order-footer {
+                position: relative;
+                z-index: 6;
+                padding: .72rem 1rem;
+                border-top: 1px solid #e5d9ca;
+                background: rgba(248, 245, 240, .98);
+                box-shadow: 0 -5px 18px rgba(67, 45, 31, .045);
+            }
+            .natal-order-total {
+                color: #88796c;
+                font-size: .68rem;
+                line-height: 1.45;
+            }
+            .natal-order-total strong {
+                margin-top: .08rem;
+                color: #4b261d;
+                font-size: 1.15rem;
+            }
+            .natal-send-order.button {
+                min-height: 2.75rem;
+                padding: 0 1.12rem;
+                border-radius: 999px;
+                font-size: .65rem;
+                letter-spacing: .065em;
+            }
+
+            @media screen and (max-width: 736px) {
+                .natal-menu-dialog { width: calc(100vw - 12px); border-radius: 8px; }
+                .natal-dialog-layout { height: 93dvh; max-height: calc(100dvh - 14px); }
+                .natal-menu-stage { padding: .55rem .4rem .75rem; }
+                .natal-menu-page { max-width: min(100%, 520px) !important; max-height: 72dvh !important; }
+                .natal-menu-page.is-zoomed { max-width: 100% !important; }
+                .natal-zoom-toggle { min-height: 28px; padding: .24rem .52rem; font-size: .58rem; }
+                .natal-order-scroll { padding: .7rem .68rem .9rem; }
+                .natal-order-heading { font-size: 1.12rem !important; }
+                .natal-order-help { font-size: .72rem; }
+                .natal-category-tabs { top: -.7rem; margin-bottom: .68rem; }
+                .natal-category-button { min-height: 32px; padding: .34rem .72rem; font-size: .65rem; }
+                .natal-product-grid { grid-template-columns: 1fr; gap: .55rem; }
+                .natal-product-card { padding: .78rem .82rem .72rem; border-radius: 9px; }
+                .natal-product-title { font-size: .99rem !important; }
+                .natal-product-description { font-size: .73rem; }
+                .natal-product-meta { font-size: .65rem; }
+                .natal-product-select { height: 2.45rem; }
+                .natal-card-stepper { gap: .48rem; }
+                .natal-stepper-button { width: 31px; height: 31px; }
+                .natal-order-footer { gap: .5rem; padding: .58rem .65rem; }
+                .natal-send-order.button { min-height: 2.55rem; padding: 0 .75rem; font-size: .57rem; letter-spacing: .035em; }
+                .natal-order-total { font-size: .61rem; }
+                .natal-order-total strong { font-size: 1.02rem; }
+            }
+            @media screen and (max-width: 380px) {
+                .natal-send-order.button { font-size: .51rem; padding: 0 .55rem; }
+                .natal-card-quantity-copy span { font-size: .58rem; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .natal-menu-page, .natal-category-button, .natal-product-card, .natal-stepper-button { transition: none; }
+            }
+
+            /* Seleção de encomenda: mostrar apenas produtos e quantidades. */
+            .natal-order-total {
+                color: #766658;
+                font-size: .78rem;
+                font-weight: 600;
+                letter-spacing: .015em;
+            }
+            .natal-order-total strong,
+            .natal-product-price-row,
+            .natal-product-price { display: none !important; }
+            @media screen and (max-width: 736px) {
+                .natal-order-total { font-size: .68rem; }
+            }
+
         </style>
     </head>
     <body class="is-preload">
@@ -193,6 +1129,7 @@
                     <p class="major">Transformo os seus eventos e o seu dia a dia com menus personalizados, unindo técnica profissional, ingredientes de altíssima qualidade e a dedicação de entregar sempre o melhor prato no conforto do seu espaço.</p>
                     <ul class="actions stacked">
 						<li><a href="#first" class="button big wide smooth-scroll-middle">Conheça os Serviços</a></li>
+                        <li><a href="#menu-natal" class="button big wide" data-open-natal-menu>Menu Especial de Natal</a></li>
 					</ul>
 				</div>
 				<div class="image">
@@ -351,6 +1288,82 @@
                     </footer>
 
             </div>
+
+        <!-- Modal de abertura automática: Menu Especial de Natal -->
+        <dialog class="natal-menu-dialog" id="natal-menu-dialog" aria-labelledby="natal-dialog-title">
+            <div class="natal-dialog-layout">
+                <header class="natal-dialog-head">
+                    <div>
+                        <h2 class="natal-dialog-brand" id="natal-dialog-title">Menu Especial de Natal</h2>
+                        <span class="natal-dialog-byline">By Marbia</span>
+                    </div>
+                    <button class="natal-dialog-close" type="button" id="natal-dialog-close" aria-label="Fechar menu">&times;</button>
+                </header>
+
+                <nav class="natal-dialog-tabs" role="tablist" aria-label="Menu de Natal">
+                    <button class="natal-dialog-tab" type="button" id="natal-tab-menu" role="tab" aria-selected="true" aria-controls="natal-view-menu">Ver cardápio</button>
+                    <button class="natal-dialog-tab" type="button" id="natal-tab-order" role="tab" aria-selected="false" aria-controls="natal-view-order">Selecionar itens <span class="natal-tab-count" id="natal-cart-count">0</span></button>
+                </nav>
+
+                <section class="natal-view-panel is-active" id="natal-view-menu" role="tabpanel" aria-labelledby="natal-tab-menu">
+                    <div class="natal-menu-stage" id="natal-menu-stage">
+                        <button class="natal-zoom-toggle" type="button" id="natal-zoom-toggle" aria-pressed="false" aria-label="Ampliar página do cardápio">
+                            <span class="natal-zoom-icon" aria-hidden="true">＋</span> Ampliar
+                        </button>
+                        <img class="natal-menu-page" id="natal-menu-page" src="images/menu-natal-pagina-1.webp" alt="Menu Especial de Natal da Chef Marbia — página 1 de 5" draggable="false" />
+                    </div>
+                    <footer>
+                        <div class="natal-menu-footer">
+                            <div class="natal-page-controls" aria-label="Navegação do cardápio">
+                                <button class="natal-page-arrow" type="button" id="natal-page-prev" aria-label="Página anterior" disabled>&lsaquo;</button>
+                                <span class="natal-page-status" id="natal-page-status" aria-live="polite">01 / 05</span>
+                                <button class="natal-page-arrow" type="button" id="natal-page-next" aria-label="Próxima página">&rsaquo;</button>
+                                <div class="natal-page-dots" id="natal-page-dots" aria-label="Selecionar página">
+                                    <button class="natal-page-dot" type="button" data-page="1" aria-label="Ir para página 1" aria-current="true"></button>
+                                    <button class="natal-page-dot" type="button" data-page="2" aria-label="Ir para página 2" aria-current="false"></button>
+                                    <button class="natal-page-dot" type="button" data-page="3" aria-label="Ir para página 3" aria-current="false"></button>
+                                    <button class="natal-page-dot" type="button" data-page="4" aria-label="Ir para página 4" aria-current="false"></button>
+                                    <button class="natal-page-dot" type="button" data-page="5" aria-label="Ir para página 5" aria-current="false"></button>
+                                </div>
+                            </div>
+                            <button class="button primary natal-order-link" type="button" id="natal-start-order">Selecionar itens</button>
+                        </div>
+                        <div class="natal-dialog-links">
+                            <a href="menu-natal-marbia.pdf" target="_blank" rel="noopener noreferrer">Abrir menu em PDF</a>
+                            <span aria-hidden="true">·</span>
+                            <a href="menu-natal-marbia.pdf" download="Menu-Especial-de-Natal-Chef-Marbia.pdf">Baixar PDF</a>
+                        </div>
+                    </footer>
+                </section>
+
+                <section class="natal-view-panel" id="natal-view-order" role="tabpanel" aria-labelledby="natal-tab-order" aria-hidden="true">
+                    <div class="natal-order-scroll">
+                        <div class="natal-order-intro">
+                            <span class="natal-order-kicker">Encomendas de Natal</span>
+                            <h3 class="natal-order-heading">Monte seu pedido</h3>
+                            <p class="natal-order-help">Escolha os itens, as opções e as quantidades. Envie sua seleção diretamente para a Marbia pelo WhatsApp.</p>
+                        </div>
+                        <div class="natal-category-tabs" id="natal-category-tabs" aria-label="Filtrar por categoria">
+                            <button class="natal-category-button" type="button" data-category="Todas" aria-pressed="true">Todos</button>
+                            <button class="natal-category-button" type="button" data-category="Entradas" aria-pressed="false">Entradas</button>
+                            <button class="natal-category-button" type="button" data-category="Principais" aria-pressed="false">Principais</button>
+                            <button class="natal-category-button" type="button" data-category="Guarnições" aria-pressed="false">Guarnições</button>
+                            <button class="natal-category-button" type="button" data-category="Sobremesas" aria-pressed="false">Sobremesas</button>
+                        </div>
+                        <div class="natal-product-grid" id="natal-product-grid" aria-live="polite"></div>
+                        <div class="natal-order-notes">
+                            <label for="natal-order-notes">Observações para a Marbia (opcional)</label>
+                            <textarea id="natal-order-notes" placeholder="Ex.: sabor da torta, data desejada, preferência de entrega ou retirada..."></textarea>
+                            <p class="natal-order-disclaimer">A seleção envia somente os itens e as quantidades. A Marbia confirma os valores, a disponibilidade e as condições da encomenda pelo WhatsApp.</p>
+                        </div>
+                    </div>
+                    <footer class="natal-order-footer">
+                        <div class="natal-order-total" id="natal-order-total" aria-live="polite"> 0 opções selecionadas </div>
+                        <a class="button primary natal-send-order" id="natal-send-order" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Enviar pedido pelo WhatsApp</a>
+                    </footer>
+                </section>
+            </div>
+        </dialog>
 
         <!-- Botão flutuante do WhatsApp -->
         <a class="whatsapp-float"
@@ -513,6 +1526,489 @@
                 else boot();
             })();
             </script>
+
+
+        <!-- Menu de Natal: navegação, seleção de itens e envio do pedido pelo WhatsApp -->
+        <script>
+        (function () {
+            'use strict';
+
+            var WHATSAPP_NUMBER = '5527997212812';
+            var dialog = document.getElementById('natal-menu-dialog');
+            if (!dialog) return;
+
+            var pageImage = document.getElementById('natal-menu-page');
+            var zoomToggle = document.getElementById('natal-zoom-toggle');
+            var menuStage = document.getElementById('natal-menu-stage');
+            var pageStatus = document.getElementById('natal-page-status');
+            var previous = document.getElementById('natal-page-prev');
+            var next = document.getElementById('natal-page-next');
+            var closeButton = document.getElementById('natal-dialog-close');
+            var dots = Array.prototype.slice.call(document.querySelectorAll('#natal-page-dots [data-page]'));
+            var tabMenu = document.getElementById('natal-tab-menu');
+            var tabOrder = document.getElementById('natal-tab-order');
+            var menuView = document.getElementById('natal-view-menu');
+            var orderView = document.getElementById('natal-view-order');
+            var startOrderButton = document.getElementById('natal-start-order');
+            var productGrid = document.getElementById('natal-product-grid');
+            var categoryTabs = document.getElementById('natal-category-tabs');
+            var cartCount = document.getElementById('natal-cart-count');
+            var totalElement = document.getElementById('natal-order-total');
+            var sendOrder = document.getElementById('natal-send-order');
+            var notesInput = document.getElementById('natal-order-notes');
+            var totalPages = 5;
+            var currentPage = 1;
+            var currentCategory = 'Todas';
+            var lastFocusedElement = null;
+            var touchStartX = null;
+            var hasOpenedAutomatically = false;
+            var cart = {};
+            var pendingVariants = {};
+
+            // Catálogo revisado visualmente, item a item, com as cinco páginas do PDF original.
+            // Pesos, rendimentos e unidades só são exibidos quando constam no cardápio.
+            var products = [
+                {
+                    id: 'torta-sablee', category: 'Entradas', name: 'Torta Sablée com Cobertura Folhada',
+                    description: 'Sabores listados no cardápio: bacalhau, camarão, frango com catupiry, cogumelos ou palmito.',
+                    meta: 'Serve aproximadamente 8 pessoas. Escolha o sabor desejado.',
+                    unit: 'item', variants: [
+                        { label: 'Bacalhau', detail: 'Sabor: bacalhau' },
+                        { label: 'Camarão', detail: 'Sabor: camarão' },
+                        { label: 'Frango com catupiry', detail: 'Sabor: frango com catupiry' },
+                        { label: 'Cogumelos', detail: 'Sabor: cogumelos' },
+                        { label: 'Palmito', detail: 'Sabor: palmito' }
+                    ]
+                },
+                {
+                    id: 'mini-brie', category: 'Entradas', name: 'Mini Brie Folhado',
+                    description: 'Escolha entre praliné de frutas secas ou favo de mel com frutas vermelhas.',
+                    meta: 'Tamanhos P e G. O cardápio não especifica o peso em gramas.',
+                    unit: 'unidade', variants: [
+                        { label: 'Tamanho P — Praliné de frutas secas', detail: 'Tamanho P — Praliné de frutas secas' },
+                        { label: 'Tamanho P — Favo de mel com frutas vermelhas', detail: 'Tamanho P — Favo de mel com frutas vermelhas' },
+                        { label: 'Tamanho G — Praliné de frutas secas', detail: 'Tamanho G — Praliné de frutas secas' },
+                        { label: 'Tamanho G — Favo de mel com frutas vermelhas', detail: 'Tamanho G — Favo de mel com frutas vermelhas' }
+                    ]
+                },
+                {
+                    id: 'terrine', category: 'Entradas', name: 'Terrine com geleia de figo turco e crisps de parma',
+                    description: 'Massa condimentada de queijo e parma, moldada e recheada.',
+                    meta: 'Embalagens: 500 g ou 1 kg.',
+                    unit: 'unidade', variants: [
+                        { label: '500 g', detail: 'Embalagem de 500 g' },
+                        { label: '1 kg', detail: 'Embalagem de 1 kg' }
+                    ]
+                },
+                {
+                    id: 'melba', category: 'Entradas', name: 'Melba de damasco e crocante de amêndoas',
+                    description: 'Massa de queijo, com damascos, passas brancas e amêndoas.',
+                    meta: 'Embalagens: 500 g ou 1 kg.',
+                    unit: 'unidade', variants: [
+                        { label: '500 g', detail: 'Embalagem de 500 g' },
+                        { label: '1 kg', detail: 'Embalagem de 1 kg' }
+                    ]
+                },
+                {
+                    id: 'folhados', category: 'Entradas', name: 'Folhados',
+                    description: 'Sabores: camarão, palmito, ameixa com bacon, abacaxi com lombinho e presunto royal com fio de ovos.',
+                    meta: 'Cada cento corresponde a 100 unidades.',
+                    unit: 'cento', variants: [{ label: 'Cento (100 unidades)', detail: 'Cento (100 unidades)' }]
+                },
+                {
+                    id: 'bacalhau-ze', category: 'Principais', name: 'Bacalhau à zé do pipo',
+                    description: 'Lascas de bacalhau em cama de cebola, guarnecido com azeite e condimentos, coberto de purê de batatas e maionese.',
+                    meta: 'Peso e rendimento não informados no cardápio.',
+                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                },
+                {
+                    id: 'bacalhau-moda', category: 'Principais', name: 'Bacalhau à moda',
+                    description: 'Lascas de bacalhau com azeitonas pretas, palmito, pimentão colorido, batata bolinha, brócolis e cebola confitada no azeite.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'mini-tender', category: 'Principais', name: 'Mini tender glaceado com geleia de frutas amarelas',
+                    description: 'Assado com especiarias e geleia, guarnecido de frutas confitadas e farofa de panko com castanhas.',
+                    meta: 'Peça de aproximadamente 700 g · serve aproximadamente 5 pessoas.',
+                    unit: 'unidade', variants: [{ label: 'Peça de aprox. 700 g', detail: 'Peça de aproximadamente 700 g; serve aproximadamente 5 pessoas' }]
+                },
+                {
+                    id: 'rosbife', category: 'Principais', name: 'Rosbife ao molho de cogumelos',
+                    description: 'Rosbife grelhado com molho escuro e cogumelos, batatas bolinha coradas na manteiga e farofa de bacon.',
+                    meta: 'Peso e rendimento não informados no cardápio.',
+                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                },
+                {
+                    id: 'chester', category: 'Principais', name: 'Chester assado com manteiga de ervas',
+                    description: 'Guarnecido com farofa de castanhas, molho de ervas e legumes assados.',
+                    meta: 'Unidade média de 3,5 kg · serve de 6 a 7 pessoas.',
+                    unit: 'unidade', variants: [{ label: 'Unidade média de 3,5 kg', detail: 'Unidade média de 3,5 kg; serve de 6 a 7 pessoas' }]
+                },
+                {
+                    id: 'peru', category: 'Principais', name: 'Peru ao aroma de cítricos',
+                    description: 'Assado com molho cítrico, guarnecido com farofa úmida de bacon e maçãs assadas.',
+                    meta: 'Unidade média de 4 kg · serve de 8 a 9 pessoas.',
+                    unit: 'unidade', variants: [{ label: 'Unidade média de 4 kg', detail: 'Unidade média de 4 kg; serve de 8 a 9 pessoas' }]
+                },
+                {
+                    id: 'arroz-pato', category: 'Principais', name: 'Arroz de pato',
+                    description: 'Arroz com ragù de pato, guarnecido com bacon crocante, linguiça portuguesa e cebola crisps.',
+                    meta: 'Peso e rendimento não informados no cardápio.',
+                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                },
+                {
+                    id: 'arroz-lentilhas', category: 'Guarnições', name: 'Arroz de lentilhas e especiarias',
+                    description: 'Arroz condimentado, lentilhas, carne moída e cebola frita.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'arroz-acafrao', category: 'Guarnições', name: 'Arroz de açafrão e amêndoas',
+                    description: 'Arroz na manteiga, com açafrão e amêndoas tostadas.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'farofa', category: 'Guarnições', name: 'Farofa brasileira',
+                    description: 'Cebola frita na manteiga, bacon, castanhas, moela e farinha de mandioca amarela.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'couve-flor', category: 'Guarnições', name: 'Couve-flor à mornay',
+                    description: 'Couve-flor cozida, guarnecida com molho bechamel enriquecido com queijo e gratinada.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'pudim', category: 'Sobremesas', name: 'Pudim de nozes',
+                    description: 'Creme de leite condensado, ovos e nozes, assado em calda de caramelo, guarnecido com fio de ovos e crocante de nozes.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                },
+                {
+                    id: 'bolo-pote', category: 'Sobremesas', name: 'Bolo de pote sabores',
+                    description: 'Sabores: chocolate com brigadeiro amargo; massa branca com nozes; massa branca com maracujá e frutas vermelhas; chocolate com brigadeiro ao leite e caramelo salgado; massa branca com brigadeiro de ninho e morangos.',
+                    meta: 'Venda por quilograma.',
+                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                }
+            ];
+
+
+            function showPage(page) {
+                currentPage = Math.max(1, Math.min(totalPages, page));
+                pageImage.classList.remove('is-zoomed');
+                if (zoomToggle) { zoomToggle.setAttribute('aria-pressed', 'false'); zoomToggle.innerHTML = '<span class="natal-zoom-icon" aria-hidden="true">＋</span> Ampliar'; }
+                if (menuStage) menuStage.scrollTop = 0;
+                pageImage.src = 'images/menu-natal-pagina-' + currentPage + '.webp';
+                pageImage.alt = 'Menu Especial de Natal da Chef Marbia — página ' + currentPage + ' de ' + totalPages;
+                pageStatus.textContent = String(currentPage).padStart(2, '0') + ' / ' + String(totalPages).padStart(2, '0');
+                previous.disabled = currentPage === 1;
+                next.disabled = currentPage === totalPages;
+                dots.forEach(function (dot) {
+                    dot.setAttribute('aria-current', Number(dot.getAttribute('data-page')) === currentPage ? 'true' : 'false');
+                });
+            }
+
+            function setView(viewName) {
+                var showOrder = viewName === 'order';
+                menuView.classList.toggle('is-active', !showOrder);
+                orderView.classList.toggle('is-active', showOrder);
+                orderView.setAttribute('aria-hidden', showOrder ? 'false' : 'true');
+                menuView.setAttribute('aria-hidden', showOrder ? 'true' : 'false');
+                tabMenu.setAttribute('aria-selected', showOrder ? 'false' : 'true');
+                tabOrder.setAttribute('aria-selected', showOrder ? 'true' : 'false');
+                if (showOrder) renderProducts();
+            }
+
+            function openMenu(trigger) {
+                if (!dialog.open) {
+                    lastFocusedElement = trigger || document.activeElement;
+                    showPage(1);
+                    setView('menu');
+                    if (typeof dialog.showModal === 'function') dialog.showModal();
+                    else dialog.setAttribute('open', 'open');
+                }
+            }
+
+            function closeMenu() {
+                if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+                else {
+                    dialog.removeAttribute('open');
+                    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+                }
+            }
+
+            function selectedQuantity() {
+                return Object.keys(cart).reduce(function (total, productId) {
+                    return total + cart[productId].length;
+                }, 0);
+            }
+
+
+            function renderCartSummary() {
+                var quantity = selectedQuantity();
+                cartCount.textContent = String(quantity);
+                totalElement.textContent = quantity + (quantity === 1 ? ' opção selecionada' : ' opções selecionadas');
+
+                if (quantity > 0) {
+                    var message = buildWhatsAppMessage();
+                    sendOrder.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+                    sendOrder.setAttribute('aria-disabled', 'false');
+                    sendOrder.removeAttribute('tabindex');
+                } else {
+                    sendOrder.href = '#';
+                    sendOrder.setAttribute('aria-disabled', 'true');
+                    sendOrder.setAttribute('tabindex', '-1');
+                }
+            }
+
+            function quantityUnit(product, quantity) {
+                if (product.unit === 'kg') return 'kg';
+                if (product.unit === 'cento') return quantity > 1 ? 'centos' : 'cento';
+                if (product.id === 'terrine' || product.id === 'melba') return quantity > 1 ? 'embalagens' : 'embalagem';
+                if (product.unit === 'unidade') return quantity > 1 ? 'unidades' : 'unidade';
+                return quantity > 1 ? 'unidades' : 'unidade';
+            }
+
+            function buildWhatsAppMessage() {
+                var lines = [];
+                lines.push('Olá, Marbia! Gostaria de fazer uma encomenda do Menu Especial de Natal:');
+                lines.push('');
+                products.forEach(function (product) {
+                    var chosen = cart[product.id] || [];
+                    chosen.forEach(function (line) {
+                        var variant = product.variants[line.variantIndex];
+                        var variantText = variant.detail ? ' — ' + variant.detail : '';
+                        lines.push('• ' + product.name + variantText);
+                        lines.push('  Quantidade: ' + line.quantity.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' ' + quantityUnit(product, line.quantity));
+                    });
+                });
+                lines.push('');
+                lines.push('Observação: pesos, rendimentos e disponibilidade serão confirmados pela Marbia quando não estiverem especificados no cardápio.');
+                var notes = notesInput.value.trim();
+                if (notes) {
+                    lines.push('');
+                    lines.push('Minhas observações: ' + notes);
+                }
+                lines.push('');
+                lines.push('Pode confirmar os valores, a disponibilidade, o prazo e as condições de retirada/entrega?');
+                return lines.join('\n');
+            }
+
+            function updateCartLine(productId, variantIndex, change) {
+                if (!cart[productId]) return;
+                var lines = cart[productId];
+                var line = lines.find(function (item) { return item.variantIndex === variantIndex; });
+                if (!line) return;
+                line.quantity = Math.round((line.quantity + change) * 100) / 100;
+                if (line.quantity <= 0) lines.splice(lines.indexOf(line), 1);
+                if (!lines.length) delete cart[productId];
+                renderProducts();
+            }
+
+
+
+            function changeCurrentVariant(productId, delta) {
+                var product = products.find(function (item) { return item.id === productId; });
+                if (!product) return;
+                var variantIndex = Number(pendingVariants[productId] || 0);
+                var line = (cart[productId] || []).find(function (item) { return item.variantIndex === variantIndex; });
+                if (delta > 0) {
+                    if (!cart[productId]) cart[productId] = [];
+                    if (line) line.quantity = Math.round((line.quantity + delta) * 100) / 100;
+                    else cart[productId].push({ variantIndex: variantIndex, quantity: delta });
+                    renderProducts();
+                    return;
+                }
+                if (line) updateCartLine(productId, variantIndex, delta);
+            }
+
+            function formatQuantity(product, quantity) {
+                return quantity.toLocaleString('pt-BR', {
+                    minimumFractionDigits: product.unit === 'kg' ? 1 : 0,
+                    maximumFractionDigits: 2
+                });
+            }
+
+
+            function selectedLineQuantity(product, variantIndex) {
+                var line = (cart[product.id] || []).find(function (item) { return item.variantIndex === variantIndex; });
+                return line ? line.quantity : 0;
+            }
+
+
+            function renderProducts() {
+                var visible = products.filter(function (product) { return currentCategory === 'Todas' || product.category === currentCategory; });
+                productGrid.innerHTML = '';
+
+                visible.forEach(function (product) {
+                    var card = document.createElement('article');
+                    var variantIndex = Number(pendingVariants[product.id] || 0);
+                    var selected = cart[product.id] || [];
+                    var currentQuantity = selectedLineQuantity(product, variantIndex);
+                    var isSelected = selected.length > 0;
+                    card.className = 'natal-product-card' + (isSelected ? ' is-selected' : '');
+
+                    var optionsHtml = '';
+                    if (product.variants.length > 1) {
+                        optionsHtml = '<div class="natal-product-option-wrap">' +
+                            '<label class="natal-product-option-label" for="natal-option-' + product.id + '">Escolha o tamanho ou a opção</label>' +
+                            '<select class="natal-product-select" id="natal-option-' + product.id + '" data-product-option="' + product.id + '">' +
+                            product.variants.map(function (variant, index) {
+                                return '<option value="' + index + '"' + (index === variantIndex ? ' selected' : '') + '>' + variant.label + '</option>';
+                            }).join('') + '</select></div>';
+                    }
+
+                    var otherSelected = selected.filter(function (line) { return line.variantIndex !== variantIndex; });
+                    var otherSelectedHtml = '';
+                    if (otherSelected.length) {
+                        otherSelectedHtml = '<div class="natal-selected-lines"><span class="natal-selected-heading">Outras opções já selecionadas</span>' +
+                            otherSelected.map(function (line) {
+                                var variant = product.variants[line.variantIndex];
+                                var qtySuffix = product.unit === 'kg' ? ' kg' : (product.unit === 'cento' ? ' cento' : (product.id === 'terrine' || product.id === 'melba' ? ' emb.' : (product.unit === 'unidade' ? ' un.' : '')));
+                                var decrement = product.unit === 'kg' ? '-0.5' : '-1';
+                                var increment = product.unit === 'kg' ? '0.5' : '1';
+                                return '<div class="natal-selected-line">' +
+                                    '<span class="natal-selected-label">' + (variant.detail || variant.label) + '</span>' +
+                                    '<span class="natal-quantity-control">' +
+                                        '<button type="button" class="natal-quantity-button" data-quantity-change="' + decrement + '" data-product="' + product.id + '" data-variant="' + line.variantIndex + '" aria-label="Diminuir quantidade">−</button>' +
+                                        '<span class="natal-quantity-value">' + formatQuantity(product, line.quantity) + qtySuffix + '</span>' +
+                                        '<button type="button" class="natal-quantity-button" data-quantity-change="' + increment + '" data-product="' + product.id + '" data-variant="' + line.variantIndex + '" aria-label="Aumentar quantidade">+</button>' +
+                                    '</span></div>';
+                            }).join('') + '</div>';
+                    }
+
+                    var metaClass = product.id === 'torta-sablee' ? 'natal-product-meta is-note' : 'natal-product-meta';
+                    var metaHtml = product.meta ? '<p class="' + metaClass + '">' + product.meta + '</p>' : '';
+                    var step = product.unit === 'kg' ? '0.5' : '1';
+                    var decrement = product.unit === 'kg' ? '-0.5' : '-1';
+                    var qtySuffix = product.unit === 'kg' ? ' kg' : (product.unit === 'cento' ? ' cento' : (product.id === 'terrine' || product.id === 'melba' ? ' emb.' : (product.unit === 'unidade' ? ' un.' : '')));
+
+                    card.innerHTML =
+                        '<h4 class="natal-product-title">' + product.name + '</h4>' +
+                        '<p class="natal-product-description">' + product.description + '</p>' +
+                        metaHtml +
+                        optionsHtml +
+                        '<div class="natal-card-quantity-row">' +
+                            '<div class="natal-card-quantity-copy"><strong>Quantidade</strong><span>' + (product.unit === 'kg' ? 'Quantidade em kg (passos de 0,5)' : (product.unit === 'cento' ? '1 cento corresponde a 100 unidades' : (product.id === 'terrine' || product.id === 'melba' ? 'Escolha a embalagem' : 'Quantidade em unidades'))) + '</span></div>' +
+                            '<div class="natal-card-stepper" aria-label="Quantidade de ' + product.name + '">' +
+                                '<button type="button" class="natal-stepper-button" data-current-quantity-change="' + decrement + '" data-product="' + product.id + '" aria-label="Diminuir quantidade"' + (currentQuantity <= 0 ? ' disabled' : '') + '>−</button>' +
+                                '<span class="natal-stepper-value">' + formatQuantity(product, currentQuantity) + qtySuffix + '</span>' +
+                                '<button type="button" class="natal-stepper-button" data-current-quantity-change="' + step + '" data-product="' + product.id + '" aria-label="Aumentar quantidade">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                        otherSelectedHtml;
+                    productGrid.appendChild(card);
+                });
+
+                productGrid.querySelectorAll('[data-product-option]').forEach(function (select) {
+                    select.addEventListener('change', function () {
+                        pendingVariants[select.getAttribute('data-product-option')] = Number(select.value);
+                        renderProducts();
+                    });
+                });
+                productGrid.querySelectorAll('[data-current-quantity-change]').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        changeCurrentVariant(button.getAttribute('data-product'), Number(button.getAttribute('data-current-quantity-change')));
+                    });
+                });
+                productGrid.querySelectorAll('[data-quantity-change]').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        updateCartLine(button.getAttribute('data-product'), Number(button.getAttribute('data-variant')), Number(button.getAttribute('data-quantity-change')));
+                    });
+                });
+                renderCartSummary();
+            }
+
+            if (zoomToggle && pageImage && menuStage) {
+                zoomToggle.addEventListener('click', function () {
+                    var enlarged = !pageImage.classList.contains('is-zoomed');
+                    pageImage.classList.toggle('is-zoomed', enlarged);
+                    zoomToggle.setAttribute('aria-pressed', enlarged ? 'true' : 'false');
+                    zoomToggle.setAttribute('aria-label', enlarged ? 'Ajustar página do cardápio' : 'Ampliar página do cardápio');
+                    zoomToggle.innerHTML = enlarged ? '<span class="natal-zoom-icon" aria-hidden="true">−</span> Ajustar' : '<span class="natal-zoom-icon" aria-hidden="true">＋</span> Ampliar';
+                    menuStage.scrollTop = 0;
+                });
+            }
+
+            previous.addEventListener('click', function () { showPage(currentPage - 1); });
+            next.addEventListener('click', function () { showPage(currentPage + 1); });
+            closeButton.addEventListener('click', closeMenu);
+            tabMenu.addEventListener('click', function () { setView('menu'); });
+            tabOrder.addEventListener('click', function () { setView('order'); });
+            startOrderButton.addEventListener('click', function () { setView('order'); });
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () { showPage(Number(dot.getAttribute('data-page'))); });
+            });
+
+            notesInput.addEventListener('input', renderCartSummary);
+
+            categoryTabs.querySelectorAll('[data-category]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    currentCategory = button.getAttribute('data-category');
+                    categoryTabs.querySelectorAll('[data-category]').forEach(function (item) {
+                        item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+                    });
+                    renderProducts();
+                });
+            });
+
+            document.querySelectorAll('[data-open-natal-menu]').forEach(function (trigger) {
+                trigger.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    openMenu(trigger);
+                });
+            });
+
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog) closeMenu();
+            });
+
+            dialog.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowLeft' && menuView.classList.contains('is-active')) {
+                    event.preventDefault(); showPage(currentPage - 1);
+                } else if (event.key === 'ArrowRight' && menuView.classList.contains('is-active')) {
+                    event.preventDefault(); showPage(currentPage + 1);
+                }
+            });
+
+            var stage = document.getElementById('natal-menu-stage');
+            stage.addEventListener('touchstart', function (event) {
+                if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+            }, { passive: true });
+            stage.addEventListener('touchend', function (event) {
+                if (touchStartX === null || !event.changedTouches.length) return;
+                var delta = event.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(delta) > 45) showPage(currentPage + (delta < 0 ? 1 : -1));
+                touchStartX = null;
+            }, { passive: true });
+
+            dialog.addEventListener('close', function () {
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+            });
+
+            // Pré-carrega as demais páginas para navegação mais rápida.
+            for (var i = 2; i <= totalPages; i++) {
+                var preload = new Image();
+                preload.src = 'images/menu-natal-pagina-' + i + '.webp';
+            }
+
+            showPage(1);
+            renderProducts();
+
+            // Mantém a abertura automática do modal, como na versão aprovada.
+            function autoOpen() {
+                if (hasOpenedAutomatically) return;
+                hasOpenedAutomatically = true;
+                openMenu(null);
+            }
+            if (document.readyState === 'complete') window.setTimeout(autoOpen, 450);
+            else window.addEventListener('load', function () { window.setTimeout(autoOpen, 450); }, { once: true });
+        })();
+        </script>
 
     </body>
 </html>
