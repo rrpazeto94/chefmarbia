@@ -1310,7 +1310,7 @@
                         <button class="natal-zoom-toggle" type="button" id="natal-zoom-toggle" aria-pressed="false" aria-label="Ampliar página do cardápio">
                             <span class="natal-zoom-icon" aria-hidden="true">＋</span> Ampliar
                         </button>
-                        <img class="natal-menu-page" id="natal-menu-page" src="images/menu-natal-pagina-1.webp" alt="Menu Especial de Natal da Chef Marbia — página 1 de 5" draggable="false" />
+                        <img class="natal-menu-page" id="natal-menu-page" src="images/menu-natal-pagina-1.webp" alt="Menu Especial de Natal da Chef Marbia — página 1 de 7" draggable="false" />
                     </div>
                     <footer>
                         <div class="natal-menu-footer">
@@ -1324,6 +1324,8 @@
                                     <button class="natal-page-dot" type="button" data-page="3" aria-label="Ir para página 3" aria-current="false"></button>
                                     <button class="natal-page-dot" type="button" data-page="4" aria-label="Ir para página 4" aria-current="false"></button>
                                     <button class="natal-page-dot" type="button" data-page="5" aria-label="Ir para página 5" aria-current="false"></button>
+                                    <button class="natal-page-dot" type="button" data-page="6" aria-label="Ir para página 6" aria-current="false"></button>
+                                    <button class="natal-page-dot" type="button" data-page="7" aria-label="Ir para página 7" aria-current="false"></button>
                                 </div>
                             </div>
                             <button class="button primary natal-order-link" type="button" id="natal-start-order">Selecionar itens</button>
@@ -1342,6 +1344,7 @@
                             <span class="natal-order-kicker">Encomendas de Natal</span>
                             <h3 class="natal-order-heading">Monte seu pedido</h3>
                             <p class="natal-order-help">Escolha os itens, as opções e as quantidades. Envie sua seleção diretamente para a Marbia pelo WhatsApp.</p>
+                            <p class="natal-order-help natal-order-deadline"><strong>Pedidos até 10/12.</strong> Pagamento via Pix, dinheiro ou transferência. Para confirmar: 50% na confirmação e 50% na entrega.</p>
                         </div>
                         <div class="natal-category-tabs" id="natal-category-tabs" aria-label="Filtrar por categoria">
                             <button class="natal-category-button" type="button" data-category="Todas" aria-pressed="true">Todos</button>
@@ -1556,7 +1559,7 @@
             var totalElement = document.getElementById('natal-order-total');
             var sendOrder = document.getElementById('natal-send-order');
             var notesInput = document.getElementById('natal-order-notes');
-            var totalPages = 5;
+            var totalPages = 7;
             var currentPage = 1;
             var currentCategory = 'Todas';
             var lastFocusedElement = null;
@@ -1565,13 +1568,13 @@
             var cart = {};
             var pendingVariants = {};
 
-            // Catálogo revisado visualmente, item a item, com as cinco páginas do PDF original.
+            // Catálogo revisado visualmente, item a item, com o novo catálogo de Natal enviado pela Marbia.
             // Pesos, rendimentos e unidades só são exibidos quando constam no cardápio.
             var products = [
                 {
-                    id: 'torta-sablee', category: 'Entradas', name: 'Torta Sablée com Cobertura Folhada',
-                    description: 'Sabores listados no cardápio: bacalhau, camarão, frango com catupiry, cogumelos ou palmito.',
-                    meta: 'Serve aproximadamente 8 pessoas. Escolha o sabor desejado.',
+                    id: 'torta-sablee', category: 'Entradas', name: 'Torta Sablée com cobertura folhada',
+                    description: 'Opções de sabor: bacalhau, camarão, frango com catupiry, cogumelos ou palmito.',
+                    meta: 'O catálogo destaca camarão e bacalhau — serve 8 pessoas. Confirme com a Marbia a opção desejada.',
                     unit: 'item', variants: [
                         { label: 'Bacalhau', detail: 'Sabor: bacalhau' },
                         { label: 'Camarão', detail: 'Sabor: camarão' },
@@ -1583,43 +1586,43 @@
                 {
                     id: 'mini-brie', category: 'Entradas', name: 'Mini Brie Folhado',
                     description: 'Escolha entre praliné de frutas secas ou favo de mel com frutas vermelhas.',
-                    meta: 'Tamanhos P e G. O cardápio não especifica o peso em gramas.',
+                    meta: 'Tamanhos P e G. O catálogo não informa o peso em gramas.',
                     unit: 'unidade', variants: [
-                        { label: 'Tamanho P — Praliné de frutas secas', detail: 'Tamanho P — Praliné de frutas secas' },
-                        { label: 'Tamanho P — Favo de mel com frutas vermelhas', detail: 'Tamanho P — Favo de mel com frutas vermelhas' },
                         { label: 'Tamanho G — Praliné de frutas secas', detail: 'Tamanho G — Praliné de frutas secas' },
-                        { label: 'Tamanho G — Favo de mel com frutas vermelhas', detail: 'Tamanho G — Favo de mel com frutas vermelhas' }
-                    ]
-                },
-                {
-                    id: 'terrine', category: 'Entradas', name: 'Terrine com geleia de figo turco e crisps de parma',
-                    description: 'Massa condimentada de queijo e parma, moldada e recheada.',
-                    meta: 'Embalagens: 500 g ou 1 kg.',
-                    unit: 'unidade', variants: [
-                        { label: '500 g', detail: 'Embalagem de 500 g' },
-                        { label: '1 kg', detail: 'Embalagem de 1 kg' }
-                    ]
-                },
-                {
-                    id: 'melba', category: 'Entradas', name: 'Melba de damasco e crocante de amêndoas',
-                    description: 'Massa de queijo, com damascos, passas brancas e amêndoas.',
-                    meta: 'Embalagens: 500 g ou 1 kg.',
-                    unit: 'unidade', variants: [
-                        { label: '500 g', detail: 'Embalagem de 500 g' },
-                        { label: '1 kg', detail: 'Embalagem de 1 kg' }
+                        { label: 'Tamanho G — Favo de mel com frutas vermelhas', detail: 'Tamanho G — Favo de mel com frutas vermelhas' },
+                        { label: 'Tamanho P — Praliné de frutas secas', detail: 'Tamanho P — Praliné de frutas secas' },
+                        { label: 'Tamanho P — Favo de mel com frutas vermelhas', detail: 'Tamanho P — Favo de mel com frutas vermelhas' }
                     ]
                 },
                 {
                     id: 'folhados', category: 'Entradas', name: 'Folhados',
                     description: 'Sabores: camarão, palmito, ameixa com bacon, abacaxi com lombinho e presunto royal com fio de ovos.',
-                    meta: 'Cada cento corresponde a 100 unidades.',
+                    meta: 'Venda por cento (100 unidades).',
                     unit: 'cento', variants: [{ label: 'Cento (100 unidades)', detail: 'Cento (100 unidades)' }]
                 },
                 {
-                    id: 'bacalhau-ze', category: 'Principais', name: 'Bacalhau à zé do pipo',
+                    id: 'melba', category: 'Entradas', name: 'Melba de damasco e crocante de amêndoas',
+                    description: 'Massa de queijo com damascos, passas brancas e amêndoas.',
+                    meta: 'Escolha a embalagem: 500 g ou 1 kg.',
+                    unit: 'unidade', variants: [
+                        { label: 'Embalagem de 700 g', detail: 'Embalagem de 700 g' },
+                        { label: 'Embalagem de 1 kg', detail: 'Embalagem de 1 kg' }
+                    ]
+                },
+                {
+                    id: 'terrine', category: 'Entradas', name: 'Terrine com geleia de figo turco e crisp de parma',
+                    description: 'Massa condimentada de queijo e parma, moldada e recheada.',
+                    meta: 'Escolha a embalagem: 500 g ou 1 kg.',
+                    unit: 'unidade', variants: [
+                        { label: 'Embalagem de 700 g', detail: 'Embalagem de 700 g' },
+                        { label: 'Embalagem de 1 kg', detail: 'Embalagem de 1 kg' }
+                    ]
+                },
+                {
+                    id: 'bacalhau-ze', category: 'Principais', name: 'Bacalhau à Zé do Pipo',
                     description: 'Lascas de bacalhau em cama de cebola, guarnecido com azeite e condimentos, coberto de purê de batatas e maionese.',
-                    meta: 'Peso e rendimento não informados no cardápio.',
-                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                    meta: 'Peso, embalagem e rendimento não informados no catálogo.',
+                    unit: 'item', variants: [{ label: 'Porção a confirmar', detail: 'Porção a confirmar com a Marbia' }]
                 },
                 {
                     id: 'bacalhau-moda', category: 'Principais', name: 'Bacalhau à moda',
@@ -1631,37 +1634,43 @@
                     id: 'mini-tender', category: 'Principais', name: 'Mini tender glaceado com geleia de frutas amarelas',
                     description: 'Assado com especiarias e geleia, guarnecido de frutas confitadas e farofa de panko com castanhas.',
                     meta: 'Peça de aproximadamente 700 g · serve aproximadamente 5 pessoas.',
-                    unit: 'unidade', variants: [{ label: 'Peça de aprox. 700 g', detail: 'Peça de aproximadamente 700 g; serve aproximadamente 5 pessoas' }]
+                    unit: 'unidade', variants: [{ label: 'Peça de aprox. 700 g', detail: 'Peça de aprox. 700 g — serve aprox. 5 pessoas' }]
                 },
                 {
                     id: 'rosbife', category: 'Principais', name: 'Rosbife ao molho de cogumelos',
                     description: 'Rosbife grelhado com molho escuro e cogumelos, batatas bolinha coradas na manteiga e farofa de bacon.',
-                    meta: 'Peso e rendimento não informados no cardápio.',
-                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                    meta: 'Peso, embalagem e rendimento não informados no catálogo.',
+                    unit: 'item', variants: [{ label: 'Porção a confirmar', detail: 'Porção a confirmar com a Marbia' }]
+                },
+                {
+                    id: 'arroz-pato', category: 'Principais', name: 'Arroz de pato',
+                    description: 'Arroz com ragù de pato, guarnecido com bacon crocante, linguiça portuguesa e cebola crispy.',
+                    meta: 'Peso, embalagem e rendimento não informados no catálogo.',
+                    unit: 'item', variants: [{ label: 'Porção a confirmar', detail: 'Porção a confirmar com a Marbia' }]
                 },
                 {
                     id: 'chester', category: 'Principais', name: 'Chester assado com manteiga de ervas',
                     description: 'Guarnecido com farofa de castanhas, molho de ervas e legumes assados.',
                     meta: 'Unidade média de 3,5 kg · serve de 6 a 7 pessoas.',
-                    unit: 'unidade', variants: [{ label: 'Unidade média de 3,5 kg', detail: 'Unidade média de 3,5 kg; serve de 6 a 7 pessoas' }]
+                    unit: 'unidade', variants: [{ label: 'Unidade média de 3,5 kg', detail: 'Unidade média de 3,5 kg — serve 6 a 7 pessoas' }]
                 },
                 {
                     id: 'peru', category: 'Principais', name: 'Peru ao aroma de cítricos',
                     description: 'Assado com molho cítrico, guarnecido com farofa úmida de bacon e maçãs assadas.',
                     meta: 'Unidade média de 4 kg · serve de 8 a 9 pessoas.',
-                    unit: 'unidade', variants: [{ label: 'Unidade média de 4 kg', detail: 'Unidade média de 4 kg; serve de 8 a 9 pessoas' }]
-                },
-                {
-                    id: 'arroz-pato', category: 'Principais', name: 'Arroz de pato',
-                    description: 'Arroz com ragù de pato, guarnecido com bacon crocante, linguiça portuguesa e cebola crisps.',
-                    meta: 'Peso e rendimento não informados no cardápio.',
-                    unit: 'item', variants: [{ label: 'Selecionar este prato', detail: 'Peso/rendimento não informado no cardápio' }]
+                    unit: 'unidade', variants: [{ label: 'Unidade média de 4 kg', detail: 'Unidade média de 4 kg — serve 8 a 9 pessoas' }]
                 },
                 {
                     id: 'arroz-lentilhas', category: 'Guarnições', name: 'Arroz de lentilhas e especiarias',
                     description: 'Arroz condimentado, lentilhas, carne moída e cebola frita.',
-                    meta: 'Venda por quilograma.',
-                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                    meta: 'Peso/unidade de venda não especificado no catálogo; confirme a quantidade com a Marbia.',
+                    unit: 'item', variants: [{ label: 'Quantidade a combinar', detail: 'Quantidade a combinar com a Marbia' }]
+                },
+                {
+                    id: 'couve-flor', category: 'Guarnições', name: 'Couve-flor à mornay',
+                    description: 'Couve-flor cozida, guarnecida com molho béchamel enriquecido com queijo e gratinada.',
+                    meta: 'Peso/unidade de venda não especificado no catálogo; confirme a quantidade com a Marbia.',
+                    unit: 'item', variants: [{ label: 'Quantidade a combinar', detail: 'Quantidade a combinar com a Marbia' }]
                 },
                 {
                     id: 'arroz-acafrao', category: 'Guarnições', name: 'Arroz de açafrão e amêndoas',
@@ -1672,26 +1681,26 @@
                 {
                     id: 'farofa', category: 'Guarnições', name: 'Farofa brasileira',
                     description: 'Cebola frita na manteiga, bacon, castanhas, moela e farinha de mandioca amarela.',
-                    meta: 'Venda por quilograma.',
-                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
-                },
-                {
-                    id: 'couve-flor', category: 'Guarnições', name: 'Couve-flor à mornay',
-                    description: 'Couve-flor cozida, guarnecida com molho bechamel enriquecido com queijo e gratinada.',
-                    meta: 'Venda por quilograma.',
-                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                    meta: 'Peso/unidade de venda não especificado no catálogo; confirme a quantidade com a Marbia.',
+                    unit: 'item', variants: [{ label: 'Quantidade a combinar', detail: 'Quantidade a combinar com a Marbia' }]
                 },
                 {
                     id: 'pudim', category: 'Sobremesas', name: 'Pudim de nozes',
-                    description: 'Creme de leite condensado, ovos e nozes, assado em calda de caramelo, guarnecido com fio de ovos e crocante de nozes.',
-                    meta: 'Venda por quilograma.',
-                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                    description: 'Creme de leite condensado, ovos e nozes, assado em calda de caramelo, guarnecido com fio de ovos e farofa crocante de nozes.',
+                    meta: 'Peso/unidade de venda não especificado no catálogo; confirme a quantidade com a Marbia.',
+                    unit: 'item', variants: [{ label: 'Quantidade a combinar', detail: 'Quantidade a combinar com a Marbia' }]
                 },
                 {
                     id: 'bolo-pote', category: 'Sobremesas', name: 'Bolo de pote sabores',
-                    description: 'Sabores: chocolate com brigadeiro amargo; massa branca com nozes; massa branca com maracujá e frutas vermelhas; chocolate com brigadeiro ao leite e caramelo salgado; massa branca com brigadeiro de ninho e morangos.',
-                    meta: 'Venda por quilograma.',
-                    unit: 'kg', variants: [{ label: 'Por quilograma', detail: 'Por quilograma' }]
+                    description: 'Chocolate com brigadeiro amargo; massa branca com nozes; massa branca com maracujá e frutas vermelhas; chocolate com brigadeiro ao leite e caramelo salgado; massa branca com brigadeiro de ninho e morangos.',
+                    meta: 'Escolha o sabor desejado. Peso/unidade de venda não especificado no catálogo.',
+                    unit: 'item', variants: [
+                        { label: 'Chocolate com brigadeiro amargo', detail: 'Sabor: chocolate com brigadeiro amargo' },
+                        { label: 'Massa branca com nozes', detail: 'Sabor: massa branca com nozes' },
+                        { label: 'Massa branca com maracujá e frutas vermelhas', detail: 'Sabor: massa branca com maracujá e frutas vermelhas' },
+                        { label: 'Chocolate com brigadeiro ao leite e caramelo salgado', detail: 'Sabor: chocolate com brigadeiro ao leite e caramelo salgado' },
+                        { label: 'Massa branca com brigadeiro de ninho e morangos', detail: 'Sabor: massa branca com brigadeiro de ninho e morangos' }
+                    ]
                 }
             ];
 
